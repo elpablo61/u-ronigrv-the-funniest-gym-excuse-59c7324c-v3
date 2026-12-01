@@ -13,6 +13,9 @@ if (text.length < 1 || text.length > 200) {
 if (text.includes("\n") || text.includes("\r")) {
   throw new Error("entry must be a single line");
 }
+if (Buffer.byteLength(text, "utf8") !== 140) {
+  throw new Error(`entry must be exactly 140 bytes, got ${Buffer.byteLength(text, "utf8")}`);
+}
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 copyFileSync(src, join(outDir, "entry.txt"));
